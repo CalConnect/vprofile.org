@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.render-cache/
+
+# the JSON-LD contexts are fetched from CalConnect/cc-vprofile at build time
+public/jsonld/

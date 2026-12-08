@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro'
+import { contextClasses, contextUrl } from '../data/contexts'
+---
+<Base>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-primary-900">
+    <div class="absolute inset-0 opacity-30">
+      <div class="absolute top-0 -left-4 w-72 h-72 bg-primary-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
+      <div class="absolute top-0 -right-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse" style="animation-delay: 2s"></div>
+      <div class="absolute -bottom-8 left-20 w-72 h-72 bg-accent-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse" style="animation-delay: 4s"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-24">
+      <div class="flex items-center gap-4 mb-8">
+        <img src="/assets/logo-white.svg" alt="CalConnect" width="220" height="34" class="h-10 w-auto" />
+        <span class="border-l border-white/20 pl-4 leading-none">
+          <span class="block text-3xl font-semibold tracking-tight text-white">vProfile</span>
+          <span class="block text-xs font-medium text-primary-300 mt-1">a CalConnect standard</span>
+        </span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight max-w-3xl">
+        The directory profile of persons and organizations
+      </h1>
+      <p class="text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">
+        The reference model for directories of persons and organizations. The successor to vCard 4.0.
+      </p>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-3xl space-y-12">
+      <section>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">The profile</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+          vProfile is a CalConnect standard (CC/WD 36031): a person or an organization is one profile composed of
+          linked resources — the information it presents itself with, its means of contact, its affiliations and the
+          roles held in them, its relationships, its qualifications and its publications. Every resource is identified
+          by a stable URI and every fact is valid over a period, so a directory states what an organization
+          <em>was</em> at a date, not only what it is.
+        </p>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+          The specification, its model and its JSON-LD contexts are held in
+          <a href="https://github.com/CalConnect/cc-vprofile" class="text-primary-600 dark:text-primary-400 underline underline-offset-2">CalConnect/cc-vprofile</a>,
+          and the rendered form at
+          <a href="https://calconnect.github.io/cc-vprofile/" class="text-primary-600 dark:text-primary-400 underline underline-offset-2">calconnect.github.io/cc-vprofile</a>.
+        </p>
+      </section>
+
+      <section id="contexts">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">JSON-LD contexts</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+          A document names its class through a context served here:
+        </p>
+        <ul class="grid sm:grid-cols-2 gap-3">
+          {contextClasses.map((cls) => (
+            <li>
+              <a
+                href={contextUrl(cls)}
+                class="flex items-center justify-between p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 transition-colors group font-mono text-sm"
+              >
+                <span class="text-gray-800 dark:text-gray-200 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">{cls}</span>
+                <svg class="w-4 h-4 text-gray-400 group-hover:text-primary-500 group-hover:translate-x-1 transition-all flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-6">
+          The terms of the vocabulary are identified under
+          <a href="https://vprofile.org/ns/" class="text-primary-600 dark:text-primary-400 underline underline-offset-2 font-mono text-sm">https://vprofile.org/ns/</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Where the data lives</h2>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+          The organizations of the standards bodies and their organizational units, held as vProfile documents, are in
+          <a href="https://github.com/relaton/data-sdo-metadata" class="text-primary-600 dark:text-primary-400 underline underline-offset-2">relaton/data-sdo-metadata</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>

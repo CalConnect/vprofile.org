@@ -17,25 +17,81 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      # the one source of the JSON-LD contexts; the deployed bytes are pinned
+      # to the checkout the build copies from
       - uses: actions/checkout@v4
         with:
           repository: CalConnect/cc-vprofile
           path: spec
           sparse-checkout: jsonld
-      - name: Assemble the site
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch and validate the JSON-LD contexts
+        run: node scripts/fetch-contexts.mjs --from "$GITHUB_WORKSPACE/spec/jsonld/profile"
+
+      - name: Check the deployed contexts are byte-identical to cc-vprofile
         run: |
-          mkdir -p _site
-          cp index.html style.css CNAME _site/
-          cp -R spec/jsonld _site/jsonld
+          fail=0
+          for f in public/jsonld/profile/*; do
+            cls=$(basename "$f")
+            if ! cmp -s "$f" "spec/jsonld/profile/$cls"; then
+              echo "STALE or altered context: $cls"
+              fail=1
+            fi
+          done
+          exit $fail
+
+      - name: Check no context mentions the retired domain
+        run: |
+          if grep -r "commonprofile.org" public/jsonld; then
+            echo "commonprofile.org found — every IRI must live under vprofile.org"
+            exit 1
+          fi
+
+      - name: Check every landing-page class has a context file
+        run: |
+          fail=0
+          classes=$(node -p "require('./src/data/contexts.json').join(' ')")
+          for cls in $classes; do
+            if [ ! -f "public/jsonld/profile/$cls" ]; then
+              echo "missing context: $cls"
+              fail=1
+            fi
+          done
+          while IFS= read -r present; do
+            case " $classes " in
+              *" $present "*) ;;       # expected
+              *) echo "unexpected file: $present"; fail=1 ;;
+            esac
+          done < <(ls public/jsonld/profile)
+          exit $fail
+
+      - name: Build with Astro
+        run: npm run build
+        env:
+          CC_VPROFILE_DIR: ${{ github.workspace }}/spec/jsonld/profile
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
