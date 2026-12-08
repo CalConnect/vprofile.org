@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vProfile — the directory profile of persons and organizations</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>vProfile</h1>
+<p class="lede">The reference model for directories of persons and organizations. The successor to vCard 4.0.</p>
+</header>
+<main>
+<section>
+<h2>The profile</h2>
+<p>vProfile is a CalConnect standard (CC/WD 36031): a person or an organization is one profile composed of linked resources — the information it presents itself with, its means of contact, its affiliations and the roles held in them, its relationships, its qualifications and its publications. Every resource is identified by a stable URI and every fact is valid over a period, so a directory states what an organization was at a date, not only what it is.</p>
+<p>The specification, its model and its JSON-LD contexts are held in <a href="https://github.com/CalConnect/cc-vprofile">CalConnect/cc-vprofile</a>, and the rendered form at <a href="https://calconnect.github.io/cc-vprofile/">calconnect.github.io/cc-vprofile</a>.</p>
+</section>
+<section>
+<h2>JSON-LD contexts</h2>
+<p>A document names its class through a context served here:</p>
+<ul>
+<li><a href="/jsonld/profile/personalProfile">personalProfile</a></li>
+<li><a href="/jsonld/profile/personalName">personalName</a></li>
+<li><a href="/jsonld/profile/affiliation">affiliation</a></li>
+<li><a href="/jsonld/profile/affiliationRole">affiliationRole</a></li>
+<li><a href="/jsonld/profile/organization">organization</a></li>
+<li><a href="/jsonld/profile/relationship">relationship</a></li>
+<li><a href="/jsonld/profile/affiliationDisplay">affiliationDisplay</a></li>
+<li><a href="/jsonld/profile/qualification">qualification</a></li>
+<li><a href="/jsonld/profile/qualificationScheme">qualificationScheme</a></li>
+<li><a href="/jsonld/profile/complianceSpecification">complianceSpecification</a></li>
+</ul>
+<p>The terms of the vocabulary are identified under <a href="https://vprofile.org/ns/">https://vprofile.org/ns/</a>.</p>
+</section>
+<section>
+<h2>Where the data lives</h2>
+<p>The organizations of the standards bodies and their organizational units, held as vProfile documents, are in <a href="https://github.com/relaton/data-sdo-metadata">relaton/data-sdo-metadata</a>.</p>
+</section>
+</main>
+<footer>
+<p>vProfile — CalConnect TC VCARD. vCard is a trademark of CalConnect.</p>
+</footer>
+</body>
+</html>
